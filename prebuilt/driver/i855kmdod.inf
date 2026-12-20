@@ -1,0 +1,63 @@
+;
+; i855kmdod.inf — Intel 855GM/852GM WDDM Display-Only Driver (SL10-117 / Windows 10 1507 x86)
+;
+
+[Version]
+Signature   = "$Windows NT$"
+Class       = Display
+ClassGUID   = {4d36e968-e325-11ce-bfc1-08002be10318}
+Provider    = %MfgName%
+DriverVer   = 06/20/2025,1.3.0.8
+CatalogFile = i855kmdod.cat
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[SourceDisksNames]
+1 = %DiskName%,,,
+
+[SourceDisksFiles]
+i855kmdod.sys = 1
+
+[Manufacturer]
+%MfgName% = Intel855Models,NTx86
+
+[Intel855Models.NTx86]
+%DeviceDesc% = i855kmdod_Install, PCI\VEN_8086&DEV_3582&CC_0300
+
+[i855kmdod_Install.NTx86]
+FeatureScore = F9
+CopyFiles    = i855kmdod_CopyFiles
+DelReg       = i855kmdod_SoftwareCleanup
+
+[i855kmdod_CopyFiles]
+i855kmdod.sys
+
+[i855kmdod_SoftwareCleanup]
+HKR,, InstalledDisplayDrivers
+HKR,, UserModeDriverName
+HKR,, UserModeDriverNameWoW
+HKR,, UserModeDriverGUID
+HKR,, OpenGLDriverName
+HKR,, OpenGLDriverNameWoW
+HKR,, OpenGLFlags
+HKR,, OpenGLFlagsWoW
+HKR,, OpenGLVersion
+HKR,, OpenGLVersionWoW
+
+[i855kmdod_Install.NTx86.Services]
+AddService = i855kmdod, 0x00000002, i855kmdod_Service_Inst
+
+[i855kmdod_Service_Inst]
+DisplayName    = %ServiceDesc%
+ServiceType    = 1                  ; SERVICE_KERNEL_DRIVER
+StartType      = 3                  ; SERVICE_DEMAND_START
+ErrorControl   = 0                  ; SERVICE_ERROR_IGNORE
+LoadOrderGroup = Video
+ServiceBinary  = %12%\i855kmdod.sys
+
+[Strings]
+MfgName     = "SL10-117 Community"
+DiskName    = "Intel 855GM KMDOD Driver Disk"
+DeviceDesc  = "Intel(R) 855GM/852GM Display-Only Driver (i855kmdod)"
+ServiceDesc = "Intel 855GM KMDOD Display Driver"

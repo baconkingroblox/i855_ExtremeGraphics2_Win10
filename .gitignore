@@ -1,0 +1,15 @@
+# Build outputs and intermediates
+i855kmdod/build/
+i855gl/build/
+*.obj
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.log
+bench_ref_*.bin
+
+# Never commit private signing keys
+*.pfx
+*.pvk
+*.snk
